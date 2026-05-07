@@ -3,6 +3,7 @@ import type { Movie, OMDBResponse } from "./types/movie";
 import { Header } from "./components/Header";
 import { CustomFooter } from "./components/Footer";
 import { GridResultados } from "./components/GridResultados";
+import { SearchBar } from "./components/SearchBar";
 
 function App() {
   const initialSearchTerm = "Star Wars";
@@ -46,15 +47,11 @@ function App() {
     <div className="app-container">
       <Header title="OMDb Movie Explorer" />
 
-      <form onSubmit={handleSearch}>
-        <input
-          type="text"
-          value={searchTerm}
-          onChange={handleInputChange}
-          placeholder="Buscar películas..."
-        />
-        <button type="submit">Buscar</button>
-      </form>
+      <SearchBar
+        searchTerm={searchTerm}
+        onInputChange={handleInputChange}
+        onSearch={handleSearch}
+      />
 
       {/* Renderizar GridResultados pasando 'movies' como prop */}
       <GridResultados movies={movies} />
