@@ -13,6 +13,8 @@ function App() {
     const API_KEY = import.meta.env.VITE_OMDB_API_KEY;
     const BASE_URL = import.meta.env.VITE_OMDB_BASE_URL;
 
+    if (!query.trim()) return;
+
     try {
       const response = await fetch(`${BASE_URL}?s=${query}&apikey=${API_KEY}`);
       const data: OMDBResponse = await response.json();
@@ -25,7 +27,10 @@ function App() {
   };
 
   useEffect(() => {
-    fetchMovies(initialSearchTerm);
+    const timer = setTimeout(() => {
+      fetchMovies(initialSearchTerm);
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
