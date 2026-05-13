@@ -23,15 +23,14 @@ function App() {
         setMovies(data.Search);
       }
     } catch (error) {
-      console.error("Error fetching movies:", error);
+      console.error("Error al cargar las películas:", error);
     }
   };
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      fetchMovies(initialSearchTerm);
-    }, 0);
-    return () => clearTimeout(timer);
+    const loadMovies = async () => fetchMovies(initialSearchTerm);
+
+    loadMovies();
   }, []);
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -45,7 +44,7 @@ function App() {
 
   return (
     <div className="app-container">
-      <Header title="OMDb Movie Explorer" />
+      <Header title="Explorador de Pelis" />
 
       <SearchBar
         searchTerm={searchTerm}
@@ -53,7 +52,6 @@ function App() {
         onSearch={handleSearch}
       />
 
-      {/* Renderizar GridResultados pasando 'movies' como prop */}
       <GridResultados movies={movies} />
 
       <CustomFooter />
