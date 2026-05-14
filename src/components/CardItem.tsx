@@ -11,7 +11,6 @@ export const CardItem = ({ movie }: CardItemProps) => {
   const [posterSrc, setPosterSrc] = useState<string>(initialPoster);
 
   const handleError = () => {
-    // Cuando el navegador detecta un 404 o error de carga, se dispara este evento
     setPosterSrc("/no_poster.png");
   };
 
