@@ -12,8 +12,8 @@ export const CustomFooter = () => {
         color: "#666",
       }}
     >
-      <p>&copy; {currentYear} - OMDb Explorer</p>
-      <p>Actividad Obligatoria 2</p>
+      <p>&copy; {currentYear} - Explorador de Pelis</p>
+      <p>Actividad Obligatoria 2 hecha por Matías Lorenzo</p>
     </footer>
   );
 };

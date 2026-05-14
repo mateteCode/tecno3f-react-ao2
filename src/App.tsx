@@ -1,14 +1,14 @@
-import { useState, useEffect, type ChangeEvent, type FormEvent } from "react";
+import { useState, useEffect } from "react";
 import type { Movie, OMDBResponse } from "./types/movie";
-import { Header } from "./components/Header";
-import { CustomFooter } from "./components/Footer";
+
+import { Header } from "./components/CustomHeader";
+import { CustomFooter } from "./components/CustomFooter";
 import { GridResultados } from "./components/GridResultados";
 import { SearchBar } from "./components/SearchBar";
 
 function App() {
   const initialSearchTerm = "Star Wars";
   const [movies, setMovies] = useState<Movie[]>([]);
-  const [searchTerm, setSearchTerm] = useState<string>(initialSearchTerm);
 
   const fetchMovies = async (query: string) => {
     const API_KEY = import.meta.env.VITE_OMDB_API_KEY;
@@ -27,29 +27,23 @@ function App() {
     }
   };
 
+  const handleSearchBar = async (query: string) => {
+    await fetchMovies(query);
+  };
+
   useEffect(() => {
     const loadMovies = async () => fetchMovies(initialSearchTerm);
 
     loadMovies();
   }, []);
 
-  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setSearchTerm(e.target.value);
-  };
-
-  const handleSearch = (e: FormEvent) => {
-    e.preventDefault();
-    fetchMovies(searchTerm);
-  };
-
   return (
     <div className="app-container">
       <Header title="Explorador de Pelis" />
 
       <SearchBar
-        searchTerm={searchTerm}
-        onInputChange={handleInputChange}
-        onSearch={handleSearch}
+        initialSearchTerm={initialSearchTerm}
+        onQuery={handleSearchBar}
       />
 
       <GridResultados movies={movies} />

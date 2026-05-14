@@ -2,7 +2,6 @@
   --color-red: #e50914;
   --color-black: #141414;
   --color-dark-grey: #181818;
-  --color-light-grey: #e5e5e5;
   --transition-speed: 0.3s;
 }
 
@@ -73,7 +72,7 @@ main {
   padding: 40px;
 }
 
-/* Estilo de la Card */
+/* Card */
 .card {
   background-color: var(--color-dark-grey);
   border-radius: 8px;
